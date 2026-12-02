@@ -52,3 +52,29 @@ Añade en el punto 1 de Hallazgos.md que tras realizar la interfaz había 6 piez
 ```
 
 **Qué salió:** Volvió a medir y completó el "después" del punto 1: 6 piezas, 59 valores con nombre, botón con 6 variantes y 8 tamaños, 0 colores a pelo.
+
+## Prompt 4
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Comprueba estas 3 cosas de la nueva interfaz 1) ¿La pieza nueva ha entrado en src/components/ui/, que es donde vive el catálogo, o se ha quedado fuera?
+
+2) ¿Ha usado los valores con nombre de src/index.css, o ha escrito algún color a pelo? Compara con el número que apuntaste antes.
+
+3) ¿Ha reutilizado alguna pieza que ya existía, o ha dibujado los elementos de interfaz por su cuenta?
+```
+
+**Qué salió:** Inspeccionó el código: `progress.tsx` dentro del catálogo (6 piezas) y `task-progress.tsx` fuera; solo tokens de `index.css` y 0 colores a pelo; no reutilizó ninguna pieza original y el contenedor replica `Card` a mano.
+
+## Prompt 5
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Anota en hallazgos en el punto 2 que no ha reutilizado ninguna de las piezas originales. El contenedor lo replica a mano con utilidades de Tailwind haciendo lo mismo que Card pero sin usarlo. Solo reutilizo del catalogo la pieza Progress que la acaba de añadir él mismo.
+```
+
+**Qué salió:** Anotó esa observación en el punto 2 de `HALLAZGOS.md`; la deducción del porqué queda pendiente.

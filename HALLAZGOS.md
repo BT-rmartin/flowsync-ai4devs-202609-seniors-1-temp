@@ -11,7 +11,8 @@ con lo que suponía.
 
 ## 2. Qué creo que decidió eso
 
-- _Pendiente: depende de dónde aterrice la barra. Se deduce de qué tenía delante el agente al escribir (lo que cargó en contexto: `CLAUDE.md`, `components.json`, `button.tsx`, `index.css`...). Si el resultado contradice lo que esperaba tras las lecciones, se escribe tal cual._
+- **Lo observado:** no reutilizó ninguna de las 5 piezas originales del catálogo. El contenedor lo replica a mano con utilidades de Tailwind (`bg-background rounded-lg border p-4`), haciendo lo mismo que `Card` pero sin usarlo, aunque `Card` existe y otras pantallas la importan. Del catálogo solo reutiliza `Progress`, la pieza que él mismo acababa de añadir.
+- _Pendiente: la deducción de por qué, mirando qué tenía delante el agente al escribir (`CLAUDE.md`, `components.json`, `button.tsx`, `index.css`...). Si el resultado contradice lo que esperaba tras las lecciones, se escribe tal cual._
 
 ## 3. Qué avisó el guardarraíl y qué no pudo ver
 
