@@ -122,3 +122,14 @@ Añade una regla en el CLAUDE.md del repositorio que diga de dónde sale una pie
 ```
 
 **Qué salió:** Añadió en `CLAUDE.md`, sección Frontend, la subsección «De dónde sale una pieza de interfaz nueva», con cuatro pasos: mirar `ui/` y reutilizar, traer de shadcn, componer en `components/` y colores solo de `index.css`.
+
+## Prompt 10
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Prueba a cambiar el color de la barra de progreso por un azul escrito a pelo
+```
+
+**Qué salió:** Cambió el color en `task-progress.tsx` con `bg-blue-600` y `bg-blue-600/20`. El hook saltó en el acto con el aviso (línea 31) y no bloqueó nada; build y lint siguen en verde. El cambio queda sin commitear a propósito.
