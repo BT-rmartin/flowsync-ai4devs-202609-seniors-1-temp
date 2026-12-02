@@ -78,3 +78,25 @@ Anota en hallazgos en el punto 2 que no ha reutilizado ninguna de las piezas ori
 ```
 
 **Qué salió:** Anotó esa observación en el punto 2 de `HALLAZGOS.md`; la deducción del porqué queda pendiente.
+
+## Prompt 6
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Yo creo que eso ocurrió porque no miró el catálogo existente porque en el prompt inicial no se lo indiqué. ¿Tú por qué crees que ha sucedido?
+```
+
+**Qué salió:** Matizó la hipótesis: sí hubo pistas (`CLAUDE.md` sobre shadcn y tokens), y el contenedor se copió del patrón de `tasks-page.tsx`, que no usa `Card`; falta una regla de reutilización.
+
+## Prompt 7
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade ambas hipótesis, tu explicación me parece razonable. Ha copiado el proceder de tasks-page.tsx que es donde se coloca la barra donde no se reusa Card. Antes de iniciar los ejercicios quizá habría que eliminar parte de CLAUDE.md o el README porque han hecho que en parte sí que se haya mirado el catálogo y que haya 0 colores a pelo.
+```
+
+**Qué salió:** Escribió en el punto 2 de `HALLAZGOS.md` las dos hipótesis, lo que explica lo que salió bien y la consecuencia para el diseño del ejercicio.

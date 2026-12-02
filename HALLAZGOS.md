@@ -12,7 +12,10 @@ con lo que suponía.
 ## 2. Qué creo que decidió eso
 
 - **Lo observado:** no reutilizó ninguna de las 5 piezas originales del catálogo. El contenedor lo replica a mano con utilidades de Tailwind (`bg-background rounded-lg border p-4`), haciendo lo mismo que `Card` pero sin usarlo, aunque `Card` existe y otras pantallas la importan. Del catálogo solo reutiliza `Progress`, la pieza que él mismo acababa de añadir.
-- _Pendiente: la deducción de por qué, mirando qué tenía delante el agente al escribir (`CLAUDE.md`, `components.json`, `button.tsx`, `index.css`...). Si el resultado contradice lo que esperaba tras las lecciones, se escribe tal cual._
+- **Mi hipótesis (por qué no reutilizó nada):** no miró el catálogo existente porque en el prompt inicial no se lo indiqué; no listó `components/ui/` ni abrió `card.tsx` antes de escribir.
+- **Hipótesis del agente (misma conclusión, otra causa):** copió el proceder de `tasks-page.tsx`, que es donde se coloca la barra y donde no se reutiliza `Card`: sus contenedores son `div` con utilidades (`bg-background rounded-lg border p-10`) y el de la barra es casi la misma cadena de clases. Lo más cercano que tenía delante era ese código, y `CLAUDE.md` explica cómo añadir una pieza al catálogo pero no dice que haya que componer con las que ya hay.
+- **Lo que sí vio y explica lo que salió bien:** `CLAUDE.md` (cargado solo en contexto) dice que `ui/` es de shadcn, que se trae con `npx shadcn@latest add` y que los tokens viven en `index.css`. Por eso `Progress` entró en el catálogo y hay 0 colores a pelo. Mi prompt no daba ninguna de esas pistas, pero el repositorio sí.
+- **Consecuencia para el diseño del ejercicio:** antes de empezar quizá habría que quitar esas partes de `CLAUDE.md` o del README, porque hacen que el catálogo se mire en parte y que salgan 0 colores a pelo; así el "antes" no es el de un agente sin pistas. Del README no puedo afirmar nada: no estaba en el contexto del agente.
 
 ## 3. Qué avisó el guardarraíl y qué no pudo ver
 
