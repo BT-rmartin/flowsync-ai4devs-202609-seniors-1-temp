@@ -144,3 +144,14 @@ El hook salta pero solo avisa no bloquea. Ahora hay 2 colores escritos a pelo. A
 ```
 
 **Qué salió:** Escribió el punto 3 de `HALLAZGOS.md` con lo que avisó el hook (de 0 a 2 colores, sin bloquear) y lo que no vio: el selector que fuerza el relleno, que no se use `Card`, y `bg-white`/`text-black`/`color: 'red'` (comprobado con el script). El cambio de color de prueba sigue sin commitear.
+
+## Prompt 12
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+qué debo comitear para la entrega?
+```
+
+**Qué salió:** Revisó `git status` y el log contra `s12/start`: todo lo de la entrega está ya commiteado salvo el azul de prueba en `task-progress.tsx`; el test sin seguimiento de `backend/tests/unit` no es del ejercicio.
