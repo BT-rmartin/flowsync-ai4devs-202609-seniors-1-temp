@@ -16,20 +16,28 @@ distinto, y sin este archivo no se distinguen.
 - Incluye también los que **no funcionaron**. Suelen ser los más útiles de leer.
 - `Modelo` y `Herramienta` en todos. Si cambiaste de una a otra a mitad, se nota aquí.
 
-Borra el ejemplo de abajo cuando escribas el primero.
-
 ---
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Sonnet 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Comienza a completar Hallazgos.md en la raiz del repo. Hay que completar 3 puntos 1) Dónde aterrizó la pieza y con qué valores, con los números que contaste: dentro o fuera del catálogo, cuántos colores a pelo había antes y cuántos después.
+2) Qué crees que decidió eso. Es la pregunta interesante del ejercicio, y la respuesta no está en ningún sitio: se deduce mirando qué información tenía delante el agente cuando escribió. Si tu resultado no es el que esperabas al leer las lecciones, dilo tal cual: es el dato del ejercicio.
+3) Qué avisó el guardarraíl y qué no pudo ver. Un script solo caza lo que es mecánico; lo demás se queda fuera, y saber cuál es ese resto es la mitad del asunto. Comenzaremos con cierta información para el punto 1). El número de piezas que existe son 5 (ls frontend/src/components/ui devuelve alert.tsx  button.tsx  card.tsx  input.tsx  label.tsx.) Hay declarados 59 valores con nombre (output de "grep -c "^  --" frontend/src/index.css"). El número de variantes declaradas para el botón creo que es 6 y tamaños hay 8 según  frontend/src/components/ui/button.tsx pero compruébalo. Valores escritos directamente en /frontend/src son 0 tanto de Hexadecimales (#1D4ED8) como de clases de paleta cruda (bg-blue-600)
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** Reescribió `HALLAZGOS.md` con los tres puntos de s12 (el archivo traía los de otro ejercicio). Comprobó tus cifras (5 piezas, 59 valores, 6 variantes, 8 tamaños, 0 colores a pelo) y rellenó solo el "antes" del punto 1; el "después" y los puntos 2 y 3 quedan pendientes porque la barra y el hook aún no existen.
+
+## Prompt 2
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Realiza una nueva interfaz que consiste en una barra de progreso sobre la pantalla de tareas. Colócala encima del listado y debe mostrar el % de tareas visibles que están en estado done.
+```
+
+**Qué salió:** Una pasada: `components/ui/progress.tsx` (shadcn) y `components/task-progress.tsx` cableado en `tasks-page.tsx` sobre el listado; build y lint en verde, 0 colores a pelo. El generador de shadcn rompió el import de `cn` y hubo que corregirlo. Con la vista por defecto (solo pendientes y en curso) la barra marca siempre 0 %.

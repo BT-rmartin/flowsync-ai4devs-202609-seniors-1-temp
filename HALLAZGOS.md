@@ -1,26 +1,18 @@
 # Hallazgos
 
-Aquí van **las tres líneas** del ejercicio, una por cada punto de abajo. Es lo único que hay que
-traer hecho: un cambio de motor a medias con estas tres líneas escritas vale más que lo contrario,
-porque lo que se discute en el directo es dónde te chocaste.
+Ejercicio s12: pedir una barra de progreso sobre la pantalla de tareas, sin darle pistas al agente, y
+averiguar si la pieza salió del catálogo o se la inventó. Una línea por punto, con lo que medí y no
+con lo que suponía.
 
-Escribe **una sola línea por punto**, con tus palabras y con lo que mediste, no con lo que suponías.
+## 1. Dónde aterrizó la pieza y con qué valores
 
-## 1. Las filas que cambian y la rama
+- **Antes (medido en `interfaz-raul-martin`, sin tocar nada):** el catálogo `frontend/src/components/ui/` tiene **5 piezas** (`alert`, `button`, `card`, `input`, `label`); `frontend/src/index.css` declara **59 valores con nombre** (`grep -c "^  --"`); el botón declara **6 variantes** (`default`, `destructive`, `outline`, `secondary`, `ghost`, `link`) y **8 tamaños** (`default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`); y hay **0 colores a pelo** en `frontend/src/` fuera de `index.css`: 0 hexadecimales (`#1D4ED8`), 0 clases de paleta cruda (`bg-blue-600`) y 0 literales `rgb()/hsl()/oklch()`.
+- **Después (medido tras una sola pasada):** la barra quedó **en parte dentro y en parte fuera del catálogo**: `components/ui/` pasa de 5 a **6 piezas** (`progress.tsx`, traída con `npx shadcn@latest add progress`) y la composición con el texto («X de Y hechas · Z%») vive fuera, en `components/task-progress.tsx`. Valores con nombre en `index.css`: siguen en **59** (no añadió ninguno) y la barra usa solo tokens (`bg-primary`, `bg-primary/20`, `bg-background`, `text-muted-foreground`). Colores a pelo: **0 antes, 0 después**. No reutilizó ninguna pieza existente del catálogo (ni `Card` para el contenedor, que dibujó con `div` y clases sueltas). Ojo: el generador de shadcn escribió `import { cn } from "cn"` y añadió un paquete npm `cn` a `package.json`; lo corregí a `@/lib/utils` y lo desinstalé (única intervención a mano).
 
-Cuántas filas cambian de valor en tu cambio de esquema, medido con una consulta, y en qué rama del
-árbol de reversibilidad cae. Si tu migración no toca datos, dilo tal cual: también es una respuesta.
+## 2. Qué creo que decidió eso
 
--
+- _Pendiente: depende de dónde aterrice la barra. Se deduce de qué tenía delante el agente al escribir (lo que cargó en contexto: `CLAUDE.md`, `components.json`, `button.tsx`, `index.css`...). Si el resultado contradice lo que esperaba tras las lecciones, se escribe tal cual._
 
-## 2. Lo que la batería de pruebas no podía ver
+## 3. Qué avisó el guardarraíl y qué no pudo ver
 
-Una cosa que la batería de pruebas no podía ver. Si no encontraste ninguna, escribe qué buscaste y dónde.
-
--
-
-## 3. Tu duda
-
-De qué dudaste, o qué no pudiste comprobar.
-
--
+- _Pendiente: el hook de color a pelo y la regla en `CLAUDE.md` aún no están montados (en `.claude/hooks/` solo existen `datos-que-no-salen.sh` y `sin-borrar-datos.sh`). Cuando estén: qué contestó al pedirle a propósito un azul a pelo, y qué quedó fuera de su alcance por no ser mecánico._
