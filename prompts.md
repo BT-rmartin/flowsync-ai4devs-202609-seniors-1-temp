@@ -100,3 +100,14 @@ Añade ambas hipótesis, tu explicación me parece razonable. Ha copiado el proc
 ```
 
 **Qué salió:** Escribió en el punto 2 de `HALLAZGOS.md` las dos hipótesis, lo que explica lo que salió bien y la consecuencia para el diseño del ejercicio.
+
+## Prompt 8
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade un hook que avise cuando se escriba un color a pelo en frontend/src/. Pónlo en .claude/hooks/ y registralo en .claude/settings.json.  Te puedes basar en el modelo de .claude/hooks/migracion-con-vuelta.sh. Avisa, no bloquees, y deja frontend/src/index.css fuera, porque es la capa donde el valor literal sí se escribe.
+```
+
+**Qué salió:** Creó `.claude/hooks/sin-colores-a-pelo.sh` (PostToolUse, avisa con exit 0) y lo registró en `settings.json`. `migracion-con-vuelta.sh` no existe, así que se basó en `sin-borrar-datos.sh`. Probado con archivos de mentira: avisa en hex, paleta cruda y funciones de color; calla con `index.css`, rutas fuera de `frontend/src/` y el repo real.
