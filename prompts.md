@@ -111,3 +111,14 @@ Añade un hook que avise cuando se escriba un color a pelo en frontend/src/. Pó
 ```
 
 **Qué salió:** Creó `.claude/hooks/sin-colores-a-pelo.sh` (PostToolUse, avisa con exit 0) y lo registró en `settings.json`. `migracion-con-vuelta.sh` no existe, así que se basó en `sin-borrar-datos.sh`. Probado con archivos de mentira: avisa en hex, paleta cruda y funciones de color; calla con `index.css`, rutas fuera de `frontend/src/` y el repo real.
+
+## Prompt 9
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade una regla en el CLAUDE.md del repositorio que diga de dónde sale una pieza de interfaz nueva
+```
+
+**Qué salió:** Añadió en `CLAUDE.md`, sección Frontend, la subsección «De dónde sale una pieza de interfaz nueva», con cuatro pasos: mirar `ui/` y reutilizar, traer de shadcn, componer en `components/` y colores solo de `index.css`.
