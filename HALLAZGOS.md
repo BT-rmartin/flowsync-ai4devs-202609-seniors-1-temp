@@ -19,4 +19,5 @@ con lo que suponía.
 
 ## 3. Qué avisó el guardarraíl y qué no pudo ver
 
-- _Pendiente: el hook de color a pelo y la regla en `CLAUDE.md` aún no están montados (en `.claude/hooks/` solo existen `datos-que-no-salen.sh` y `sin-borrar-datos.sh`). Cuando estén: qué contestó al pedirle a propósito un azul a pelo, y qué quedó fuera de su alcance por no ser mecánico._
+- **Lo que avisó:** el hook `.claude/hooks/sin-colores-a-pelo.sh` saltó en el acto al pedir a propósito un azul a pelo (`bg-blue-600` y `bg-blue-600/20`, línea 31 de `task-progress.tsx`) y solo avisó: no bloqueó, la edición se aplicó y `build` y `lint` siguieron en verde. Colores a pelo: de 0 a 2.
+- **Lo que no pudo ver:** (a) que el relleno se forzó con un selector `[&>[data-slot=progress-indicator]]:bg-blue-600`, que se salta el diseño de `Progress` y es peor que haber editado la pieza, porque el hook solo ve el color y no cómo se aplica; (b) que la barra siga sin usar `Card`, porque no es un color; (c) `bg-white`, `text-black` o `color: 'red'`, que no habrían saltado: `bg-white` y `text-black` están fuera a propósito (`button.tsx` de shadcn ya trae `text-white`) y los colores con nombre en estilos en línea no están cubiertos (comprobado). Un script solo caza lo mecánico; la reutilización del catálogo y el modo de aplicar el valor quedan en la regla de `CLAUDE.md`, que es lo único que los cubre.

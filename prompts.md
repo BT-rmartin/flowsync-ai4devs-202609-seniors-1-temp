@@ -133,3 +133,14 @@ Prueba a cambiar el color de la barra de progreso por un azul escrito a pelo
 ```
 
 **Qué salió:** Cambió el color en `task-progress.tsx` con `bg-blue-600` y `bg-blue-600/20`. El hook saltó en el acto con el aviso (línea 31) y no bloqueó nada; build y lint siguen en verde. El cambio queda sin commitear a propósito.
+
+## Prompt 11
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+El hook salta pero solo avisa no bloquea. Ahora hay 2 colores escritos a pelo. Añade al punto 3 de hallazgos que el hook no ha detectado que se ha forzado el relleno con un selector [&>[data-slot=progress-indicator]]:, que se salta el diseño de Progress y es peor que haber editado la pieza. Tampoco vio que la barra siga sin usar Card. Con bg-white o color: 'red' tampoco habría saltado: bg-white y text-black están fuera a propósito
+```
+
+**Qué salió:** Escribió el punto 3 de `HALLAZGOS.md` con lo que avisó el hook (de 0 a 2 colores, sin bloquear) y lo que no vio: el selector que fuerza el relleno, que no se use `Card`, y `bg-white`/`text-black`/`color: 'red'` (comprobado con el script). El cambio de color de prueba sigue sin commitear.
