@@ -41,3 +41,14 @@ Realiza una nueva interfaz que consiste en una barra de progreso sobre la pantal
 ```
 
 **Qué salió:** Una pasada: `components/ui/progress.tsx` (shadcn) y `components/task-progress.tsx` cableado en `tasks-page.tsx` sobre el listado; build y lint en verde, 0 colores a pelo. El generador de shadcn rompió el import de `cn` y hubo que corregirlo. Con la vista por defecto (solo pendientes y en curso) la barra marca siempre 0 %.
+
+## Prompt 3
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade en el punto 1 de Hallazgos.md que tras realizar la interfaz había 6 piezas en components/ui, y se mantenóan los 59 valores con nombre, y  el numero de variantes y tamaños del boton y los colores a pelo en frontend/src/
+```
+
+**Qué salió:** Volvió a medir y completó el "después" del punto 1: 6 piezas, 59 valores con nombre, botón con 6 variantes y 8 tamaños, 0 colores a pelo.
